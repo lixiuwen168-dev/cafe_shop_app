@@ -1,4 +1,8 @@
 {
   "DockerRun.DisableDockerrc": true,
-  "java.configuration.updateBuildConfiguration": "interactive"
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "workbench.editor.decorations.colors": true,
+  "terminal.integrated.commandsToSkipShell": [""],
+  "emulator.emulatorPathWindows": "C:\\Users\\Run Phearum\\AppData\\Local\\Android\\Sdk\\emulator",
+  "cmake.sourceDirectory": "D:/cafe_shop_app/linux"
 }

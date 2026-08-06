@@ -76,7 +76,7 @@ class _HomePageState extends State<HomePage> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.brown.shade300.withOpacity(0.95),
+                      color: Colors.brown.shade300.withValues(alpha: 0.95),
                       borderRadius: BorderRadius.circular(30),
                     ),
                     child: const TextField(

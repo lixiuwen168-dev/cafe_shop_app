@@ -1,4 +1,4 @@
-import 'package:cafe_shop_app/page/add_product_page.dart';
+import 'package:cafe_shop_app/page/home_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Cafe Shop',
       theme: ThemeData(primarySwatch: Colors.brown),
-      home: const AddProductPage(),
+      home: const HomePage(),
     );
   }
 }

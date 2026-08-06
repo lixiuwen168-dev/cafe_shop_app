@@ -233,7 +233,7 @@ class _AddProductPageState extends State<AddProductPage> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: DropdownButtonFormField<String>(
-                      value: _selectedCategory,
+                      initialValue: _selectedCategory,
                       decoration: const InputDecoration(
                         labelText: "Category",
                         border: OutlineInputBorder(),
