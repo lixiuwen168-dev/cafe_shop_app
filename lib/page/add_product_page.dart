@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:cafe_shop_app/services/firestore_service.dart';
 import 'package:cafe_shop_app/models/product.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
@@ -74,18 +75,14 @@ class _AddProductPageState extends State<AddProductPage> {
   }
 
   Future<void> _selectImage() async {
-
-    final XFile? image = await _picker.pickImage(
-      source: ImageSource.gallery,
-    );
+    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
 
     if (image != null) {
-
       setState(() {
         _selectedImage = File(image.path);
       });
 
-      print("Selected: ${image.path}");
+      debugPrint("Selected: ${image.path}");
     }
   }
 
@@ -95,36 +92,34 @@ class _AddProductPageState extends State<AddProductPage> {
     }
 
     try {
-      final fileName =
-      DateTime.now().millisecondsSinceEpoch.toString();
+      final fileName = DateTime.now().millisecondsSinceEpoch.toString();
 
       final extension = _selectedImage!.path.split('.').last;
 
-      final ref = FirebaseStorage.instance
-          .ref()
-          .child("products/$fileName.$extension");
+      final ref = FirebaseStorage.instance.ref().child(
+        "products/$fileName.$extension",
+      );
 
-      print("File path: ${_selectedImage!.path}");
-      print("Storage path: ${ref.fullPath}");
+      debugPrint("File path: ${_selectedImage!.path}");
+      debugPrint("Storage path: ${ref.fullPath}");
 
       UploadTask uploadTask = ref.putFile(_selectedImage!);
 
       TaskSnapshot snapshot = await uploadTask;
 
-      print("Upload state: ${snapshot.state}");
+      debugPrint("Upload state: ${snapshot.state}");
 
       if (snapshot.state == TaskState.success) {
         String url = await snapshot.ref.getDownloadURL();
 
-        print("Download URL: $url");
+        debugPrint("Download URL: $url");
 
         return url;
       } else {
         throw Exception("Upload failed");
       }
-
     } catch (e) {
-      print("UPLOAD ERROR: $e");
+      debugPrint("UPLOAD ERROR: $e");
       rethrow;
     }
   }
@@ -219,7 +214,7 @@ class _AddProductPageState extends State<AddProductPage> {
                       controller: _priceController,
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
-                        labelText: "Price (\$)",  
+                        labelText: "Price (\$)",
                       ),
                       validator: (value) {
                         if (value!.isEmpty) return "Enter price";
