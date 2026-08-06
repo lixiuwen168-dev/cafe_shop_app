@@ -57,7 +57,7 @@ class WellcomePage extends StatelessWidget {
                     );
                   },
                   child: const Text(
-                    "Get Started",
+                    "for test",
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
